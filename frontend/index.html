@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/english-lion.png" type="image/png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>My Perfect Flash Cards</title>
+    <script>
+      // Тема выставляется до загрузки React, чтобы фон сразу был правильного цвета.
+      (() => {
+        let preference
+        try {
+          preference = localStorage.getItem('my-perfect-flash-cards.theme')
+        } catch {
+          // При недоступном хранилище используется настройка системы.
+        }
+        const systemDark = matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', preference === 'dark' || (preference !== 'light' && systemDark))
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

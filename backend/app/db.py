@@ -1,12 +1,10 @@
 import sqlite3
-from collections.abc import Iterator
 from os import environ
 
 from sqlalchemy import create_engine, event
-from sqlalchemy.orm import Session
 from sqlalchemy.pool import ConnectionPoolEntry
 
-
+# Это импортирует env.py Alembic, чтобы создать или изменить таблицы
 engine = create_engine(environ["DATABASE_URL"])
 
 
@@ -21,8 +19,3 @@ def _enable_foreign_keys(
         connection.execute("PRAGMA foreign_keys = ON").close()
     finally:
         connection.autocommit = previous_autocommit
-
-
-def get_session() -> Iterator[Session]:
-    with Session(engine) as session:
-        yield session
